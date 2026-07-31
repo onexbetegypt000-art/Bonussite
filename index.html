@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1XBET - التحقق من المكافأة</title>
+    <!-- استيراد خط أنيق ومتناسق -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0b131d 0%, #162231 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .main-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            width: 100%;
+        }
+        .container {
+            background: rgba(27, 40, 56, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .logo {
+            font-size: 34px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #1877f2;
+            background: #fff;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 22px;
+            text-align: right;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .input-box {
+            position: relative;
+        }
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            background-color: #0f1923;
+            border: 1.5px solid #2a3b52;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            border-color: #d1ab3a;
+            box-shadow: 0 0 10px rgba(209, 171, 58, 0.2);
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d1ab3a 0%, #b8932b 100%);
+            border: none;
+            border-radius: 8px;
+            color: #0f1923;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(209, 171, 58, 0.3);
+        }
+        button:hover {
+            background: linear-gradient(135deg, #e6be42 0%, #ca9f2e 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(209, 171, 58, 0.4);
+        }
+        .result-card {
+            display: none;
+            margin-top: 22px;
+            background-color: #121e2b;
+            border: 1.5px solid #d1ab3a;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: right;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-card h3 {
+            color: #d1ab3a;
+            font-size: 16px;
+            margin-bottom: 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+        .result-item {
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+        }
+        .result-item span {
+            color: #fff;
+            font-weight: 600;
+        }
+        .note-box {
+            font-size: 12px;
+            color: #94a3b8;
+            background: #1b2838;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 10px;
+            text-align: center;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        .agent-box {
+            margin-top: 15px;
+            background: #1b2838;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .agent-box a {
+            color: #22c55e;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        .agent-box a:hover {
+            color: #16a34a;
+        }
+        .error-msg {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        /* حقوق النشر في الأسفل */
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="logo">1X<span>BET</span></div>
+            <p class="subtitle">نظام التحقق من المكافآت السريعة</p>
+
+            <div class="form-group">
+                <label for="accountId">ادخل رقم الحساب:</label>
+                <div class="input-box">
+                    <input type="number" id="accountId" placeholder="">
+                </div>
+            </div>
+
+            <button onclick="checkBonus()">فحص المكافأة</button>
+
+            <!-- بطاقة النتيجة الصحيحة -->
+            <div class="result-card" id="resultCard">
+                <h3>نتيجة فحص الحساب</h3>
+                <div class="result-item">اسم الحساب: <span id="resName"></span></div>
+                <div class="result-item">قيمة المكافأة لحسابك: <span style="color: #4ade80;" id="resBonus"></span></div>
+                <div class="note-box">✨ يتم إضافة المكافأة مباشرة إلى الحساب الأساسي</div>
+                <div class="result-item" style="border-top: 1px dashed rgba(255,255,255,0.1); margin-top: 12px; padding-top: 10px;">مبلغ استرداد المكافأة: <span style="color: #d1ab3a;" id="resRefund"></span></div>
+                
+                <div class="agent-box">
+                    لإستلام مبلغ المكافأة، يجب التواصل فوراً مع الوكيلة المعتمدة:
+                    <br>
+                    <span style="color: #d1ab3a; font-weight: 700; font-size: 14px;" id="resAgent"></span>
+                    <br>
+                    <a id="resLink" href="#" target="_blank">تواصل مع الوكيلة عبر واتساب 💬</a>
+                </div>
+            </div>
+
+            <!-- رسالة تعذر البحث للأرقام الخاطئة فقط -->
+            <div class="error-msg" id="errorMsg">
+                ⚠️ <b>تعذر البحث:</b> رقم الحساب غير مدعوم أو غير مدرج ضمن قائمة المكافآت الحصرية.
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم حقوق النشر -->
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 1XBET - نظام التحقق السريع
+    </footer>
+
+    <script>
+        function checkBonus() {
+            const idInput = document.getElementById("accountId").value.trim();
+            const resultCard = document.getElementById("resultCard");
+            const errorMsg = document.getElementById("errorMsg");
+
+            resultCard.style.display = "none";
+            errorMsg.style.display = "none";
+
+            if (idInput === "") {
+                return;
+            }
+
+            if (idInput === "763822343") {
+                document.getElementById("resName").innerText = "Kamal e*****hg";
+                document.getElementById("resBonus").innerText = "10000 جنيه مصري";
+                document.getElementById("resRefund").innerText = "1500 جنيه";
+                document.getElementById("resAgent").innerText = "الوكيلة / مي ياسر";
+                
+                let phoneNum = "201038594837";
+                document.getElementById("resLink").href = `https://wa.me/${phoneNum}?text=مرحباً يا وكيلة مي، رقم حسابي هو ${idInput} وأريد استلام مبلغ المكافأة 1500`;
+                
+                resultCard.style.display = "block";
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
+
